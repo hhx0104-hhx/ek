@@ -519,7 +519,7 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--t
   <div class="result" id="result"></div>
 
   <div class="footer">
-    Last updated: Nov 19, 2026 13:41 (GMT+8) | Data source: Excel Schedule + ShipFinder AIS + 17track API (UPS/SF/FedEx)
+    Last updated: Nov 24, 2026 11:25 (GMT+8) | Data source: Excel Schedule + ShipFinder AIS + 17track API (UPS/SF/FedEx)
   </div>
 </div>
 
@@ -2890,17 +2890,17 @@ const orders = {
     etd: '2026-10-26',
     etaOrig: '2026-11-26',
     etaReal: '2026-11-26',
-    highlight: 'Fourth Order D shipment departed Oct 26, 2026 on EVER LOTUS 0026E, ETA US port Nov 26, 2026. Excel replaced the UPS number with 1ZK6E8620327467732 on Nov 18, 2026; 17track has no tracking record for the new number yet, which is normal while the container is at sea. Products: N35 12x1.5 / 12x2 / D25 / 30x10x2 (52,993 pcs).',
+    highlight: 'Fourth Order D shipment departed Oct 26, 2026 on EVER LOTUS 0026E, ETA US port Nov 26, 2026. UPS 1ZK6E8620327467732 is now in transit on 17track: picked up in Ontario, CA on Nov 19, arrived Arlington, TX on Nov 22 and departed Nov 23 toward Brownsville, TX. Products: N35 12x1.5 / 12x2 / D25 / 30x10x2 (52,993 pcs).',
     products: 'N35 D25 / 12x2 / 12x1.5 / 30x10x2',
     pkgSize: '7 boxes',
     payment: '',
     destination: 'US',
     list: ['N35 D25 2000', 'N35 12x2 15000', 'N35 12x1.5 35000', 'N35 30x10x2 993'],
-    progress: 45,
+    progress: 72,
     progressColor: 'blue',
     signLabel: 'info',
     signDate: 'Est. Nov 26 — Dec 03, 2026',
-    signNote: 'Vessel EVER LOTUS 0026E departed Oct 26, 2026, ETA US port Nov 26, 2026. UPS number 1ZK6E8620327467732 replaced the earlier number per Excel on Nov 18, 2026. 17track currently returns no tracking information for the replacement number; this is normal before the UPS receiving scan while the cargo is at sea. Last-mile delivery typically follows 3-5 business days after customs.',
+    signNote: 'Vessel EVER LOTUS 0026E departed Oct 26, 2026, ETA US port Nov 26, 2026. UPS 1ZK6E8620327467732 replaced the earlier number per Excel on Nov 18, 2026. 17track now shows InTransit: Ontario, CA pickup Nov 19, Arlington, TX arrival Nov 22, departed Arlington Nov 23 en route to Brownsville, TX. The last-mile leg is running; delivery to the customer is not yet reported.',
     steps: [
       {
         label: 'Production /\nPacking',
@@ -2912,15 +2912,15 @@ const orders = {
       },
       {
         label: 'En Route\nPacific',
-        cls: 'current'
+        cls: 'done'
       },
       {
         label: 'Arrived\nPort',
-        cls: 'future'
+        cls: 'done'
       },
       {
         label: 'Last-mile\nDelivery',
-        cls: 'future'
+        cls: 'current'
       },
       {
         label: 'Customer\nSigned',
@@ -3463,11 +3463,11 @@ const orders = {
     sub: '9 boxes | 179.15 KG | 75,590 pcs',
     ship: 'TBA',
     voyage: '',
-    tracking: 'Not assigned',
+    tracking: 'UPS 1Z0368FK0338019836',
     etd: '2026-11-26',
     etaOrig: '2026-12-26',
     etaReal: '2026-12-26',
-    highlight: 'First shipment of SO261023-001 (formerly Order E / EK20261020), dispatched on customer instruction as of Nov 19, 2026. The Excel schedule lists nine boxes, 75,590 pcs and 179.15 KG, with ETD Nov 26, 2026, ETA Dec 26, 2026 and destination US. No carrier number and no vessel name have been issued yet - they will be added as soon as the Excel schedule provides them. Products: N35 8x3 / 8x2 / 20x5 / 30x5 / 15x3.',
+    highlight: 'First shipment of SO261023-001 (formerly Order E / EK20261020), dispatched as of Nov 19, 2026. The Excel schedule lists nine boxes, 75,590 pcs and 179.15 KG, with ETD Nov 26, 2026, ETA Dec 26, 2026 and destination US. UPS number 1Z0368FK0338019836 was entered in Excel on Nov 24, 2026; 17track has no scan for it yet, which is normal before pickup. The vessel name is still unassigned and has not been invented. Products: N35 8x3 / 8x2 / 20x5 / 30x5 / 15x3.',
     products: 'N35 8x3 / 8x2 / 20x5 / 30x5 / 15x3',
     pkgSize: '9 boxes',
     payment: '',
@@ -3477,7 +3477,7 @@ const orders = {
     progressColor: 'blue',
     signLabel: 'info',
     signDate: 'ETD Nov 26, 2026 — ETA Dec 26, 2026',
-    signNote: 'The Excel schedule of Nov 19, 2026 lists all nine boxes individually with their weights: 75,590 pcs in total, 179.15 KG. ETD is Nov 26, 2026, ETA is Dec 26, 2026 and the destination is US. This batch is recorded as shipped at your instruction that SO261023-001 has started shipping; no carrier number or vessel name exists yet, so none has been invented. It will not be marked delivered until a real carrier reports a delivery.',
+    signNote: 'The Excel schedule of Nov 19, 2026 lists all nine boxes individually with their weights: 75,590 pcs in total, 179.15 KG. ETD is Nov 26, 2026, ETA is Dec 26, 2026 and the destination is US. UPS number 1Z0368FK0338019836 was entered in Excel on Nov 24, 2026; 17track returns no tracking information yet, which is normal before pickup. No vessel name has been issued, so none has been invented. It will not be marked delivered until a real carrier reports a delivery.',
     steps: [
       {
         label: 'Production /\nPacking',
@@ -3898,7 +3898,7 @@ const orderSO261023001 = {
   packed: {},
   shipments: ['SO261023-001-1'],
   produced: [],
-  shippedNote: 'First shipment SO261023-001-1 (9 boxes, 75,590 pcs, 179.15 KG) is counted as shipped at your instruction that SO261023-001 has started shipping. ETD Nov 26, 2026 and ETA Dec 26, 2026 (destination US) come from the Excel schedule; no carrier number or vessel name has been issued yet, so none has been invented. The 20x5 line ships 14 pcs above the ordered quantity as real packing spares.',
+  shippedNote: 'First shipment SO261023-001-1 (9 boxes, 75,590 pcs, 179.15 KG) was recorded as shipped when SO261023-001 started shipping. ETD Nov 26, 2026 and ETA Dec 26, 2026 (destination US) come from the Excel schedule. UPS number 1Z0368FK0338019836 was entered in Excel on Nov 24, 2026; 17track has no scan yet, normal before pickup. No vessel name has been issued, so none has been invented. The 20x5 line ships 14 pcs above the ordered quantity as real packing spares.',
   producing: []
 };
 window['orderSO261023-001'] = orderSO261023001;
@@ -4650,7 +4650,7 @@ function showAll() {
   if (d5) pushUpdate('hot', d5.id + ': ' + d5.highlight, d5.id);
   const d6 = orders['D6'];
   if (d6) pushUpdate('hot', d6.id + ': ' + d6.highlight, d6.id);
-  // SO261023-001 first shipment - started shipping Nov 19 per customer, no carrier number yet
+  // SO261023-001 first shipment - started shipping Nov 19; UPS number entered in Excel Nov 24
   const so1 = orders['SO261023-001-1'];
   if (so1) pushUpdate('hot', so1.id + ': ' + so1.highlight, so1.id);
   // A5 door magnet order - delivered Nov 13, 2026 (dest MX)
