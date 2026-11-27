@@ -497,6 +497,7 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--t
       <span class="tag" onclick="quickSearch('D5')">D5</span>
       <span class="tag" onclick="quickSearch('D6')">D6</span>
       <span class="tag" onclick="quickSearch('SO261023-001')">SO261023-001</span>
+      <span class="tag" onclick="quickSearch('SO261023-001-2')">SO261023-001-2</span>
       <span class="tag-sep">|</span>
       <span class="tag-label">Master:</span>
       <span class="tag" onclick="quickSearch('EK20260506')">EK20260506</span>
@@ -519,7 +520,7 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--t
   <div class="result" id="result"></div>
 
   <div class="footer">
-    Last updated: Nov 24, 2026 11:25 (GMT+8) | Data source: Excel Schedule + ShipFinder AIS + 17track API (UPS/SF/FedEx)
+    Last updated: Nov 27, 2026 15:59 (GMT+8) | Data source: Excel Schedule + ShipFinder AIS + 17track API (UPS/SF/FedEx)
   </div>
 </div>
 
@@ -2879,9 +2880,9 @@ const orders = {
 
   D4: {
     id: 'D4',
-    status: 'enroute',
-    badge: 'En Route — ETD Oct 26',
-    badgeClass: 'enroute',
+    status: 'delivered',
+    badge: 'Delivered — Nov 24',
+    badgeClass: 'delivered',
     title: 'N35 Series Magnets (Order D)',
     sub: '7 boxes | 127.00 KG | 52,993 pcs',
     ship: 'EVER LOTUS',
@@ -2890,17 +2891,17 @@ const orders = {
     etd: '2026-10-26',
     etaOrig: '2026-11-26',
     etaReal: '2026-11-26',
-    highlight: 'Fourth Order D shipment departed Oct 26, 2026 on EVER LOTUS 0026E, ETA US port Nov 26, 2026. UPS 1ZK6E8620327467732 is now in transit on 17track: picked up in Ontario, CA on Nov 19, arrived Arlington, TX on Nov 22 and departed Nov 23 toward Brownsville, TX. Products: N35 12x1.5 / 12x2 / D25 / 30x10x2 (52,993 pcs).',
+    highlight: 'Fourth Order D shipment delivered on Nov 24, 2026 at Brownsville, TX via UPS 1ZK6E8620327467732 (picked up in Ontario, CA on Nov 19, arrived Arlington, TX on Nov 22, departed Nov 23). Vessel EVER LOTUS 0026E departed Oct 26, 2026. Products: N35 12x1.5 / 12x2 / D25 / 30x10x2 (52,993 pcs).',
     products: 'N35 D25 / 12x2 / 12x1.5 / 30x10x2',
     pkgSize: '7 boxes',
     payment: '',
     destination: 'US',
     list: ['N35 D25 2000', 'N35 12x2 15000', 'N35 12x1.5 35000', 'N35 30x10x2 993'],
-    progress: 72,
-    progressColor: 'blue',
-    signLabel: 'info',
-    signDate: 'Est. Nov 26 — Dec 03, 2026',
-    signNote: 'Vessel EVER LOTUS 0026E departed Oct 26, 2026, ETA US port Nov 26, 2026. UPS 1ZK6E8620327467732 replaced the earlier number per Excel on Nov 18, 2026. 17track now shows InTransit: Ontario, CA pickup Nov 19, Arlington, TX arrival Nov 22, departed Arlington Nov 23 en route to Brownsville, TX. The last-mile leg is running; delivery to the customer is not yet reported.',
+    progress: 100,
+    progressColor: 'green',
+    signLabel: 'delivered',
+    signDate: 'Delivered Nov 24, 2026',
+    signNote: 'Vessel EVER LOTUS 0026E departed Oct 26, 2026. UPS 1ZK6E8620327467732 replaced the earlier number per Excel on Nov 18, 2026. 17track confirms InTransit pickup in Ontario, CA on Nov 19, Arlington, TX arrival on Nov 22 and departure on Nov 23 toward Brownsville, TX. 17track confirmed delivered: Delivered, DELIVERED — BROWNSVILLE, TX, US (Nov 24, 2026 11:25 -06:00).',
     steps: [
       {
         label: 'Production /\nPacking',
@@ -2920,11 +2921,11 @@ const orders = {
       },
       {
         label: 'Last-mile\nDelivery',
-        cls: 'current'
+        cls: 'done'
       },
       {
         label: 'Customer\nSigned',
-        cls: 'future'
+        cls: 'done'
       }
     ],
     alert: null,
@@ -3457,27 +3458,27 @@ const orders = {
   'SO261023-001-1': {
     id: 'SO261023-001-1',
     status: 'enroute',
-    badge: 'Shipped — Vessel TBA',
+    badge: 'Shipped — CSCL EAST CHINA SEA',
     badgeClass: 'enroute',
     title: 'N35 Series Magnets (SO261023-001)',
     sub: '9 boxes | 179.15 KG | 75,590 pcs',
-    ship: 'TBA',
+    ship: 'CSCL EAST CHINA SEA',
     voyage: '',
     tracking: 'UPS 1Z0368FK0338019836',
-    etd: '2026-11-26',
+    etd: '2026-11-27',
     etaOrig: '2026-12-26',
     etaReal: '2026-12-26',
-    highlight: 'First shipment of SO261023-001 (formerly Order E / EK20261020), dispatched as of Nov 19, 2026. The Excel schedule lists nine boxes, 75,590 pcs and 179.15 KG, with ETD Nov 26, 2026, ETA Dec 26, 2026 and destination US. UPS number 1Z0368FK0338019836 was entered in Excel on Nov 24, 2026; 17track has no scan for it yet, which is normal before pickup. The vessel name is still unassigned and has not been invented. Products: N35 8x3 / 8x2 / 20x5 / 30x5 / 15x3.',
+    highlight: 'First shipment of SO261023-001 (formerly Order E / EK20261020), dispatched as of Nov 19, 2026. The Excel schedule of Nov 27 names vessel CSCL EAST CHINA SEA and revises ETD to Nov 27, 2026; ETA Dec 26, 2026 and destination US are unchanged. Nine boxes carry 75,590 pcs and 179.15 KG. UPS number 1Z0368FK0338019836 was entered in Excel on Nov 24, 2026; 17track still shows label created with no scan, normal before pickup. Products: N35 8x3 / 8x2 / 20x5 / 30x5 / 15x3.',
     products: 'N35 8x3 / 8x2 / 20x5 / 30x5 / 15x3',
     pkgSize: '9 boxes',
     payment: '',
     destination: 'US',
     list: ['N35 8x3 35000', 'N35 8x2 25000', 'N35 20x5 5014', 'N35 30x5 576', 'N35 15x3 10000'],
-    progress: 45,
+    progress: 50,
     progressColor: 'blue',
     signLabel: 'info',
-    signDate: 'ETD Nov 26, 2026 — ETA Dec 26, 2026',
-    signNote: 'The Excel schedule of Nov 19, 2026 lists all nine boxes individually with their weights: 75,590 pcs in total, 179.15 KG. ETD is Nov 26, 2026, ETA is Dec 26, 2026 and the destination is US. UPS number 1Z0368FK0338019836 was entered in Excel on Nov 24, 2026; 17track returns no tracking information yet, which is normal before pickup. No vessel name has been issued, so none has been invented. It will not be marked delivered until a real carrier reports a delivery.',
+    signDate: 'ETD Nov 27, 2026 — ETA Dec 26, 2026',
+    signNote: 'The Excel schedule of Nov 27, 2026 names vessel CSCL EAST CHINA SEA and revises ETD to Nov 27, 2026. Nine boxes carry 75,590 pcs and 179.15 KG; ETA is Dec 26, 2026 and destination is US. UPS number 1Z0368FK0338019836 was entered in Excel on Nov 24, 2026; 17track still shows only label created with no receiving scan, which is normal before pickup. It will not be marked delivered until a real carrier reports a delivery.',
     steps: [
       {
         label: 'Production /\nPacking',
@@ -3489,11 +3490,11 @@ const orders = {
       },
       {
         label: 'Handed Over\n11-19',
-        cls: 'current'
+        cls: 'done'
       },
       {
-        label: 'ETD\n11-26',
-        cls: 'future'
+        label: 'ETD\n11-27',
+        cls: 'current'
       },
       {
         label: 'ETA\n12-26',
@@ -3516,6 +3517,71 @@ const orders = {
       { num: 7, weight: 16.40, items: [ {grade: 'N35', size: '30x5', qty: 300}, {grade: 'N35', size: '30x5', qty: 276} ] },
       { num: 8, weight: 21.20, items: [ {grade: 'N35', size: '15x3', qty: 5180} ] },
       { num: 9, weight: 19.75, items: [ {grade: 'N35', size: '15x3', qty: 4820} ] }
+    ]
+  },
+
+  'SO261023-001-2': {
+    id: 'SO261023-001-2',
+    status: 'pending',
+    badge: 'Packed — Awaiting Shipment',
+    badgeClass: 'pending',
+    title: 'N35 Series Magnets (SO261023-001)',
+    sub: '9 boxes | 168.55 KG | 123,259 pcs',
+    ship: 'TBA',
+    voyage: '',
+    tracking: 'Not assigned',
+    etd: 'TBA',
+    etaOrig: 'TBA',
+    etaReal: '',
+    highlight: 'Second packing list for SO261023-001 was added to Excel on Nov 27, 2026: nine boxes, 123,259 pcs and 168.55 KG, destination US. No vessel name, ETD, ETA or transport number has been issued, so this batch is recorded as packed and awaiting shipment, not shipped. Products: N35 10x1.5 / 10x1 / 12x3 / 16x2 / 18x3 / 30x5 / 40x5.',
+    products: 'N35 10x1.5 / 10x1 / 12x3 / 16x2 / 18x3 / 30x5 / 40x5',
+    pkgSize: '9 boxes',
+    payment: '',
+    destination: 'US',
+    list: ['N35 10x1 42603', 'N35 10x1.5 59972', 'N35 12x3 9000', 'N35 16x2 9570', 'N35 18x3 1500', 'N35 30x5 194', 'N35 40x5 420'],
+    progress: 35,
+    progressColor: 'amber',
+    signLabel: 'info',
+    signDate: 'Awaiting vessel and transport number',
+    signNote: 'The Excel schedule of Nov 27, 2026 lists all nine boxes individually with their weights: 123,259 pcs in total and 168.55 KG, destination US. No carrier number, vessel name, ETD or ETA has been issued, so none has been invented. This batch is staged, not counted as shipped, and will not be marked delivered until a real carrier reports a delivery.',
+    steps: [
+      {
+        label: 'Production /\nPacking',
+        cls: 'done'
+      },
+      {
+        label: 'Packed &\nWeighed 11-27',
+        cls: 'done'
+      },
+      {
+        label: 'Awaiting\nVessel',
+        cls: 'current'
+      },
+      {
+        label: 'ETD\nTBA',
+        cls: 'future'
+      },
+      {
+        label: 'ETA\nTBA',
+        cls: 'future'
+      },
+      {
+        label: 'Customer\nSigned',
+        cls: 'future'
+      }
+    ],
+    alert: null,
+    orderId: 'SO261023-001',
+    boxes: [
+      { num: 1, weight: 21.00, items: [ {grade: 'N35', size: '12x3', qty: 8190} ] },
+      { num: 2, weight: 19.20, items: [ {grade: 'N35', size: '18x3', qty: 1500}, {grade: 'N35', size: '16x2', qty: 3420} ] },
+      { num: 3, weight: 19.05, items: [ {grade: 'N35', size: '16x2', qty: 6150} ] },
+      { num: 4, weight: 21.85, items: [ {grade: 'N35', size: '10x1', qty: 32235}, {grade: 'N35', size: '12x3', qty: 810} ] },
+      { num: 5, weight: 13.45, items: [ {grade: 'N35', size: '40x5', qty: 180}, {grade: 'N35', size: '30x5', qty: 144} ] },
+      { num: 6, weight: 12.50, items: [ {grade: 'N35', size: '40x5', qty: 240} ] },
+      { num: 7, weight: 20.65, items: [ {grade: 'N35', size: '10x1.5', qty: 23012} ] },
+      { num: 8, weight: 19.85, items: [ {grade: 'N35', size: '10x1.5', qty: 22176} ] },
+      { num: 9, weight: 21.00, items: [ {grade: 'N35', size: '10x1.5', qty: 14784}, {grade: 'N35', size: '10x1', qty: 10368}, {grade: 'N35', size: '30x5', qty: 50} ] }
     ]
   }
 };
@@ -3861,7 +3927,8 @@ window.orderEK20260721 = orderEK20260721;
 // "SO261023-001" on 2026-11-19. 16 product lines after merging the two 30x5 rows
 // (300 + 500 = 800); total ordered 252,300 pcs. First shipment SO261023-001-1
 // (75,590 pcs, 9 boxes) is counted as shipped at the customer's instruction that
-// this order has started shipping. No tracking number or vessel is invented.
+// this order has started shipping. Vessel CSCL EAST CHINA SEA and ETD Nov 27, 2026
+// come from Excel. Second batch SO261023-001-2 is packed only, not shipped.
 const orderSO261023001 = {
   id: 'SO261023-001',
   orderLabel: 'SO261023-001',
@@ -3895,10 +3962,19 @@ const orderSO261023001 = {
     'N35 30x5': 576,
     'N35 15x3': 10000
   },
-  packed: {},
-  shipments: ['SO261023-001-1'],
-  produced: [],
-  shippedNote: 'First shipment SO261023-001-1 (9 boxes, 75,590 pcs, 179.15 KG) was recorded as shipped when SO261023-001 started shipping. ETD Nov 26, 2026 and ETA Dec 26, 2026 (destination US) come from the Excel schedule. UPS number 1Z0368FK0338019836 was entered in Excel on Nov 24, 2026; 17track has no scan yet, normal before pickup. No vessel name has been issued, so none has been invented. The 20x5 line ships 14 pcs above the ordered quantity as real packing spares.',
+  packed: {
+    'N35 10x1': 42603,
+    'N35 10x1.5': 59972,
+    'N35 12x3': 9000,
+    'N35 16x2': 9570,
+    'N35 18x3': 1500,
+    'N35 30x5': 194,
+    'N35 40x5': 420
+  },
+  shipments: ['SO261023-001-1', 'SO261023-001-2'],
+  produced: ['N35 10x1', 'N35 10x1.5', 'N35 12x3', 'N35 16x2', 'N35 18x3', 'N35 30x5', 'N35 40x5'],
+  awaiting: { qty: 123259, detail: 'SO261023-001-2 (9 boxes, 168.55 KG), no vessel or transport number in Excel' },
+  shippedNote: 'First shipment SO261023-001-1 (9 boxes, 75,590 pcs, 179.15 KG) is counted as shipped at your instruction that SO261023-001 has started shipping. The Excel schedule of Nov 27 names vessel CSCL EAST CHINA SEA, revises ETD to Nov 27, 2026 and keeps ETA Dec 26, 2026 (destination US). UPS number 1Z0368FK0338019836 remains label-only on 17track, normal before pickup. Second batch SO261023-001-2 (9 boxes, 123,259 pcs, 168.55 KG) is a packing list only with no vessel or transport number, so it is staged, not shipped. The 20x5 line ships 14 pcs above the ordered quantity as real packing spares.',
   producing: []
 };
 window['orderSO261023-001'] = orderSO261023001;
@@ -4642,17 +4718,19 @@ function showAll() {
   // D3 third Order D shipment - delivered Oct 27 (Brownsville, TX)
   const d3 = orders['D3'];
   if (d3) pushUpdate('good', d3.id + ': ' + d3.highlight, d3.id);
-  // D4 - departed Oct 26, 2026 on EVER LOTUS 0026E
+  // D4 - delivered Nov 24, 2026 at Brownsville, TX (17track confirmed)
   const d4 = orders['D4'];
-  if (d4) pushUpdate('hot', d4.id + ': ' + d4.highlight, d4.id);
+  if (d4) pushUpdate('good', d4.id + ': ' + d4.highlight, d4.id);
   // D5 - booked with UPS, departing Oct 29, 2026
   const d5 = orders['D5'];
   if (d5) pushUpdate('hot', d5.id + ': ' + d5.highlight, d5.id);
   const d6 = orders['D6'];
   if (d6) pushUpdate('hot', d6.id + ': ' + d6.highlight, d6.id);
-  // SO261023-001 first shipment - started shipping Nov 19; UPS number entered in Excel Nov 24
+  // SO261023-001 first shipment - vessel named Nov 27; second batch packed, awaiting vessel
   const so1 = orders['SO261023-001-1'];
   if (so1) pushUpdate('hot', so1.id + ': ' + so1.highlight, so1.id);
+  const so2 = orders['SO261023-001-2'];
+  if (so2) pushUpdate('hot', so2.id + ': ' + so2.highlight, so2.id);
   // A5 door magnet order - delivered Nov 13, 2026 (dest MX)
   const a5 = orders['A5'];
   if (a5) pushUpdate('good', a5.id + ': ' + a5.highlight, a5.id);
