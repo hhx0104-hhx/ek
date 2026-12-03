@@ -521,7 +521,7 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--t
   <div class="result" id="result"></div>
 
   <div class="footer">
-    Last updated: Dec 03, 2026 15:44 (GMT+8) | Data source: Excel Schedule + ShipFinder AIS + 17track API (UPS/SF/FedEx)
+    Last updated: Dec 03, 2026 16:10 (GMT+8) | Data source: Excel Schedule + ShipFinder AIS + 17track API (UPS/SF/FedEx)
   </div>
 </div>
 
@@ -3587,9 +3587,9 @@ const orders = {
   },
   'SO261023-001-3': {
     id: 'SO261023-001-3',
-    status: 'pending',
-    badge: 'Packed — Awaiting Shipment',
-    badgeClass: 'pending',
+    status: 'enroute',
+    badge: 'Shipped — No Transport Number',
+    badgeClass: 'enroute',
     title: 'N35 Series Magnets (SO261023-001)',
     sub: '7 boxes | 127.85 KG | 53,131 pcs',
     ship: 'TBA',
@@ -3598,17 +3598,17 @@ const orders = {
     etd: 'TBA',
     etaOrig: 'TBA',
     etaReal: '',
-    highlight: 'Third packing list for SO261023-001 was added to Excel on Dec 03, 2026: seven boxes, 53,131 pcs and 127.85 KG, destination US. No vessel name, ETD, ETA or transport number has been issued, so this batch is recorded as packed and awaiting shipment, not shipped. The 20x10x2 line (2,640 pcs) is marked order:D in the Excel Notes column: it is replenishment goods for Order D, not part of the 16 SO261023-001 order lines, so it is tagged Replenishment and excluded from the fulfillment bar. Products: N35 40x5 / 10x3-3.2 / 12x3-3.2 / 8x1 / 15x5-4 / 10x1 / 15x3-4 / 20x10x2.',
+    highlight: 'Customer instructed on Dec 03, 2026 that a batch with no transport number and no vessel name is also to be recorded as shipped; this third packing list (7 boxes, 53,131 pcs, 127.85 KG, destination US) is therefore counted as shipped and included in the SO261023-001 fulfillment bar. No vessel, ETD, ETA or carrier number has been invented. The 20x10x2 line (2,640 pcs) is marked order:D in the Excel Notes column: it is replenishment goods for Order D, is tagged Replenishment here, is excluded from this order\'s 16 lines, and is counted in Order D\'s shipped quantity at the customer instruction. Products: N35 40x5 / 10x3-3.2 / 12x3-3.2 / 8x1 / 15x5-4 / 10x1 / 15x3-4 / 20x10x2.',
     products: 'N35 40x5 / 10x3-3.2 / 12x3-3.2 / 8x1 / 15x5-4 / 10x1 / 15x3-4 / 20x10x2',
     pkgSize: '7 boxes',
     payment: '',
     destination: 'US',
     list: ['N35 40x5 580', 'N35 10x3-3.2 8000', 'N35 12x3-3.2 2094', 'N35 8x1 20000', 'N35 15x5-4 4880', 'N35 10x1 5184', 'N35 15x3-4 9753', 'N35 20x10x2 2640 (Replenishment)'],
-    progress: 35,
-    progressColor: 'amber',
+    progress: 50,
+    progressColor: 'blue',
     signLabel: 'info',
-    signDate: 'Awaiting vessel and transport number',
-    signNote: 'The Excel schedule of Dec 03, 2026 lists all seven boxes individually with their weights: 53,131 pcs in total and 127.85 KG, destination US. No carrier number, vessel name, ETD or ETA has been issued, so none has been invented. Magnet polarity tags are kept on individual box rows but stripped from the aggregated product list. The 2,640 pcs of N35 20x10x2 in boxes 6 and 7 carry the Excel Notes tag order:D and are replenishment goods for Order D, not SO261023-001 stock; they are excluded from the fulfillment of this order. This batch is staged, not counted as shipped, and will not be marked delivered until a real carrier reports a delivery.',
+    signDate: 'Shipped at customer instruction — no carrier number issued',
+    signNote: 'The Excel schedule of Dec 03, 2026 lists all seven boxes individually with their weights: 53,131 pcs in total and 127.85 KG, destination US. Excel supplies no carrier number, vessel name, ETD or ETA, and none has been invented; at the customer instruction of Dec 03, 2026 a batch without those fields is nevertheless counted as shipped, so this batch now appears in the shipped bucket of the SO261023-001 fulfillment bar. Magnet polarity tags are kept on individual box rows but stripped from the aggregated product list. The 2,640 pcs of N35 20x10x2 in boxes 6 and 7 carry the Excel Notes tag order:D and are replenishment goods for Order D; they are tagged Replenishment, are not one of the 16 SO261023-001 order lines, and are counted in Order D\'s shipped quantity. This batch is not marked delivered and will not be until a real carrier reports a delivery.',
     steps: [
       {
         label: 'Production /\nPacking',
@@ -3619,15 +3619,15 @@ const orders = {
         cls: 'done'
       },
       {
-        label: 'Awaiting\nVessel',
+        label: 'Shipped —\nCustomer\nInstruction',
+        cls: 'done'
+      },
+      {
+        label: 'Transport\nNumber TBA',
         cls: 'current'
       },
       {
-        label: 'ETD\nTBA',
-        cls: 'future'
-      },
-      {
-        label: 'ETA\nTBA',
+        label: 'Last-mile\nDelivery',
         cls: 'future'
       },
       {
@@ -3917,13 +3917,15 @@ const orderEK20260721 = {
       ordered: 2000
     }
   ],
-  // DISPATCHED quantities for Order D, D1 through D6 -> 537,330 pcs.
+  // DISPATCHED quantities for Order D, D1 through D6 -> 537,330 pcs, plus 2,640 pcs
+  // of N35 20x10x2 replenishment from SO261023-001-3 -> 539,970 pcs.
   // D1 (1ZK6B4420325075331), D2 (1ZG2C1210300042226), D3 (1ZG2C1210304724349),
   // D4 (1ZK6E8620327467732), D5 (1ZK6E8620330069282) all carry a carrier number.
-  // D6 (27,382 pcs, 10 boxes, 168.60 KG) was folded into this map at the customer's
+  // D6 (27,382 pcs, 10 boxes, 168.60 KG) was folded into this map at the customer
   // instruction. It now carries its own UPS number (1ZK6E8620307905073) and vessel
-  // (OOCL ECUADOR, named in Excel on 2026-11-19). The shortfall against the order is
-  // tracked in `open`, not here.
+  // (OOCL ECUADOR, named in Excel on 2026-11-19). The 2,640 pcs of 20x10x2 are
+  // replenishment goods for Order D per the Excel Notes tag order:D (rows 330/332),
+  // counted at the customer instruction of 2026-12-03. The shortfall is tracked in `open`.
   shipped: {
       'N35 2x1': 50000,
       'N35 3X3': 10000,
@@ -3943,7 +3945,7 @@ const orderEK20260721 = {
       'N35 25x2': 6253,
       'N35 25x3': 5602,
       'N35 25x3-5': 3613,
-      'N35 20x10x2': 56000,
+      'N35 20x10x2': 58640,
       'N35 20x3-5': 40016
     },
   // Nothing is staged waiting to leave: D6 now sits inside `shipped`. `packed` stays as
@@ -3951,10 +3953,10 @@ const orderEK20260721 = {
   packed: {},
   shipments: ['D1', 'D2', 'D3', 'D4', 'D5', 'D6'],
   // No line is "produced but not dispatched" any more. The only pcs outstanding are the ones
-  // that never got a packing list (20x10x2 14,000 and 30x10x2 7 = 14,007 measured per line).
+  // that never got a packing list (20x10x2 11,360 and 30x10x2 7 = 11,367 measured per line).
   produced: [],
-  // Stated on the progress bar so the 100% green never hides the fact that D6 has no vessel yet.
-  shippedNote: 'D6 (10 boxes, 27,382 pcs, 168.60 KG) is counted as shipped; the cargo is packed, weighed and handed over. It now carries UPS number 1ZK6E8620307905073 and vessel OOCL ECUADOR (named in Excel on Nov 19), with ETD Nov 19 and ETA Dec 19, 2026. UPS created the label on Nov 11, 2026 but has not received the parcel yet.',
+  // Stated on the progress bar so the green never hides how the figures were arrived at.
+  shippedNote: 'D6 (10 boxes, 27,382 pcs, 168.60 KG) is counted as shipped; the cargo is packed, weighed and handed over. It now carries UPS number 1ZK6E8620307905073 and vessel OOCL ECUADOR (named in Excel on Nov 19), with ETD Nov 19 and ETA Dec 19, 2026. UPS created the label on Nov 11, 2026 but has not received the parcel yet. A further 2,640 pcs of N35 20x10x2 from the third SO261023-001 packing list are counted as shipped here at the customer instruction of Dec 03, 2026; the Excel Notes column marks those two rows order:D, so they are replenishment goods for Order D rather than SO261023-001 stock. This reduces the 20x10x2 shortfall from 14,000 to 11,360 pcs.',
   producing: []
 };
 // ---- Fulfilment accounting (single source of truth for the progress bar) ----
@@ -3992,8 +3994,9 @@ window.orderEK20260721 = orderEK20260721;
 // (75,590 pcs, 9 boxes) is counted as shipped at the customer's instruction that
 // this order has started shipping. Vessel CSCL EAST CHINA SEA and ETD Nov 27, 2026
 // come from Excel. Second batch is shipped per its UPS number and names vessel SHANGHAI;
-// third batch SO261023-001-3 (7 boxes, 53,131 pcs) is packed only, not shipped; its
-// 2,640 pcs of 20x10x2 are replenishment goods for Order D per the Excel Notes column.
+// third batch SO261023-001-3 (7 boxes, 53,131 pcs) is counted as shipped at the customer
+// instruction of 2026-12-03 despite having no transport number or vessel; its 2,640 pcs
+// of 20x10x2 are replenishment goods for Order D per the Excel Notes column.
 const orderSO261023001 = {
   id: 'SO261023-001',
   orderLabel: 'SO261023-001',
@@ -4021,35 +4024,29 @@ const orderSO261023001 = {
     {grade: 'N35', size: '15x3', ordered: 10000}
   ],
   shipped: {
+    'N35 8x1': 20000,
     'N35 8x2': 25000,
     'N35 8x3': 35000,
-    'N35 20x5': 5014,
-    'N35 30x5': 770,
-    'N35 15x3': 10000,
-    'N35 10x1': 42603,
+    'N35 10x1': 47787,
     'N35 10x1.5': 59972,
     'N35 12x3': 9000,
     'N35 16x2': 9570,
     'N35 18x3': 1500,
-    'N35 40x5': 420
-  },
-  packed: {
-    'N35 40x5': 580,
+    'N35 20x5': 5014,
+    'N35 30x5': 770,
+    'N35 40x5': 1000,
     'N35 10x3-3.2': 8000,
     'N35 12x3-3.2': 2094,
-    'N35 8x1': 20000,
-    'N35 15x5-4': 4880,
-    'N35 10x1': 5184,
     'N35 15x3-4': 9753,
-    'N35 20x10x2': 2640
+    'N35 15x5-4': 4880,
+    'N35 15x3': 10000
   },
+  // Nothing is staged awaiting a vessel any more: the third batch is counted as shipped
+  // at the customer instruction. The bucket stays empty so computeFulfillment keeps working.
+  packed: {},
   shipments: ['SO261023-001-1', 'SO261023-001-2', 'SO261023-001-3'],
-  produced: ['N35 40x5', 'N35 10x3-3.2', 'N35 12x3-3.2', 'N35 8x1', 'N35 15x5-4', 'N35 10x1', 'N35 15x3-4', 'N35 20x10x2'],
-  awaiting: {
-    qty: 53131,
-    detail: 'the third packing list SO261023-001-3 (7 boxes, 53,131 pcs, 127.85 KG) entered in Excel on Dec 03, 2026 carries no vessel, ETD, ETA or transport number; 50,491 pcs belong to the 16 order lines and the remaining 2,640 pcs of N35 20x10x2 are replenishment goods for Order D per the Excel Notes tag order:D, shown on the shipment card and excluded from the fulfillment of this order'
-  },
-  shippedNote: 'Both shipments of SO261023-001 are counted as shipped. First batch SO261023-001-1 (9 boxes, 75,590 pcs, 179.15 KG) names vessel CSCL EAST CHINA SEA with ETD Nov 27, 2026, ETA Dec 26, 2026 and UPS 1Z0368FK0338019836. Second batch SO261023-001-2 (9 boxes, 123,259 pcs, 168.55 KG) gained UPS 1ZK6E8620309190163 in Excel on Dec 01, 2026 with ETD Dec 04, 2026 and names vessel SHANGHAI in the Excel transport cell (customer confirmed Dec 03, 2026); its Excel ETA of Jan 04, 2026 precedes the ETD and is shown as recorded pending human confirmation. The 20x5 line ships 14 pcs above the ordered quantity as real packing spares. Neither UPS number has a delivery scan yet, so neither batch is marked delivered. A third packing list SO261023-001-3 (7 boxes, 53,131 pcs, 127.85 KG, entered in Excel on Dec 03, 2026) has no vessel, ETD, ETA or transport number and is staged, not shipped; its 2,640 pcs of N35 20x10x2 are replenishment goods for Order D per the Excel Notes tag order:D, not one of the 16 order lines, and are excluded from the fulfillment bar.',
+  produced: [],
+  shippedNote: 'All three shipments of SO261023-001 are now counted as shipped. First batch SO261023-001-1 (9 boxes, 75,590 pcs, 179.15 KG) names vessel CSCL EAST CHINA SEA with ETD Nov 27, 2026, ETA Dec 26, 2026 and UPS 1Z0368FK0338019836. Second batch SO261023-001-2 (9 boxes, 123,259 pcs, 168.55 KG) gained UPS 1ZK6E8620309190163 in Excel on Dec 01, 2026 with ETD Dec 04, 2026 and names vessel SHANGHAI in the Excel transport cell (customer confirmed Dec 03, 2026); its Excel ETA of Jan 04, 2026 precedes the ETD and is shown as recorded pending human confirmation. Third batch SO261023-001-3 (7 boxes, 53,131 pcs, 127.85 KG, entered in Excel on Dec 03, 2026) has no transport number, vessel, ETD or ETA; at the customer instruction of Dec 03, 2026 a batch without those fields is counted as shipped, so its 50,491 pcs on the 16 order lines now appear in the shipped bucket. No vessel or tracking number has been invented for it. The 20x5 line ships 14 pcs and 12x3-3.2 ships 94 pcs above the ordered quantity as real packing spares. The 2,640 pcs of N35 20x10x2 in the third batch are replenishment goods for Order D per the Excel Notes tag order:D; they are not one of the 16 lines of this order and are counted in Order D\'s shipped quantity at the customer instruction. No batch is marked delivered because no UPS number has a delivery scan.',
   producing: []
 };
 window['orderSO261023-001'] = orderSO261023001;
@@ -4806,7 +4803,7 @@ function showAll() {
   if (so1) pushUpdate('hot', so1.id + ': ' + so1.highlight, so1.id);
   const so2 = orders['SO261023-001-2'];
   if (so2) pushUpdate('hot', so2.id + ': ' + so2.highlight, so2.id);
-  // Third packing list - staged, no vessel or transport number (Excel Dec 03)
+  // Third batch - counted as shipped at the customer instruction (Dec 03); no carrier number
   const so3 = orders['SO261023-001-3'];
   if (so3) pushUpdate('hot', so3.id + ': ' + so3.highlight, so3.id);
   // A5 door magnet order - delivered Nov 13, 2026 (dest MX)
