@@ -521,7 +521,7 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--t
   <div class="result" id="result"></div>
 
   <div class="footer">
-    Last updated: Dec 14, 2026 12:44 (GMT+8) | Data source: Excel Schedule + ShipFinder AIS + 17track API (UPS/SF/FedEx)
+    Last updated: Dec 14, 2026 12:54 (GMT+8) | Data source: Excel Schedule + ShipFinder AIS + 17track API (UPS/SF/FedEx)
   </div>
 </div>
 
@@ -3592,13 +3592,13 @@ const orders = {
     badgeClass: 'enroute',
     title: 'N35 Series Magnets (SO261023-001)',
     sub: '7 boxes | 127.85 KG | 53,131 pcs',
-    ship: 'TBA',
+    ship: 'DORIS OCEAN',
     voyage: '',
     tracking: 'UPS 1ZK6E8620336127029',
     etd: '2026-12-10',
     etaOrig: '2027-01-10',
     etaReal: '',
-    highlight: 'Third shipment of SO261023-001 gained a real UPS transport number in Excel on Dec 09, 2026: 1ZK6E8620336127029, with ETD Dec 10, 2026 and ETA Jan 10, 2027. Seven boxes carry 53,131 pcs and 127.85 KG, destination US. At the customer instruction of Dec 03, 2026 this batch was already counted as shipped without a carrier number; the number has now been supplied and no vessel name has been invented. On Dec 14, 2026 17track shows the UPS label was created on Dec 06, 2026 but the carrier has not received the parcel yet; there is still no physical pickup scan, normal before sea freight handover. The 20x10x2 line (2,640 pcs) is marked order:D in the Excel Notes column: it is replenishment goods for Order D, is tagged Replenishment here, is excluded from this order\'s 16 lines, and is counted in Order D\'s shipped quantity. Products: N35 40x5 / 10x3-3.2 / 12x3-3.2 / 8x1 / 15x5-4 / 10x1 / 15x3-4 / 20x10x2.',
+    highlight: 'Third shipment of SO261023-001 gained a real UPS transport number in Excel on Dec 09, 2026: 1ZK6E8620336127029, with ETD Dec 10, 2026 and ETA Jan 10, 2027. Seven boxes carry 53,131 pcs and 127.85 KG, destination US. At the customer instruction of Dec 03, 2026 this batch was already counted as shipped without a carrier number; the number has now been supplied and Excel named the vessel DORIS OCEAN on Dec 14, 2026. On Dec 14, 2026 17track shows the UPS label was created on Dec 06, 2026 but the carrier has not received the parcel yet; there is still no physical pickup scan, normal before sea freight handover. The 20x10x2 line (2,640 pcs) is marked order:D in the Excel Notes column: it is replenishment goods for Order D, is tagged Replenishment here, is excluded from this order\'s 16 lines, and is counted in Order D\'s shipped quantity. Products: N35 40x5 / 10x3-3.2 / 12x3-3.2 / 8x1 / 15x5-4 / 10x1 / 15x3-4 / 20x10x2.',
     products: 'N35 40x5 / 10x3-3.2 / 12x3-3.2 / 8x1 / 15x5-4 / 10x1 / 15x3-4 / 20x10x2',
     pkgSize: '7 boxes',
     payment: '',
@@ -3608,7 +3608,7 @@ const orders = {
     progressColor: 'blue',
     signLabel: 'info',
     signDate: 'ETD Dec 10, 2026 — ETA Jan 10, 2027',
-    signNote: 'Excel added UPS number 1ZK6E8620336127029 to SO261023-001-3 on Dec 09, 2026 together with ETD Dec 10, 2026 and ETA Jan 10, 2027. Seven boxes carry 53,131 pcs and 127.85 KG, destination US. A batch without those fields was counted as shipped at the customer instruction of Dec 03, 2026; the transport number has now been supplied, so this batch remains in the shipped bucket of the SO261023-001 fulfillment bar. No vessel name has been supplied by Excel and none has been invented, so its ship field stays TBA. 17track now reports the UPS label was created on Dec 06, 2026 and that UPS has not received the parcel yet; no physical pickup scan is recorded, normal before sea freight handover. Magnet polarity tags are kept on individual box rows but stripped from the aggregated product list. The 2,640 pcs of N35 20x10x2 in boxes 6 and 7 carry the Excel Notes tag order:D and are replenishment goods for Order D; they are tagged Replenishment, are not one of the 16 SO261023-001 order lines, and are counted in Order D\'s shipped quantity. This batch is not marked delivered and will not be until a real carrier reports a delivery.',
+    signNote: 'Excel added UPS number 1ZK6E8620336127029 to SO261023-001-3 on Dec 09, 2026 together with ETD Dec 10, 2026 and ETA Jan 10, 2027. Seven boxes carry 53,131 pcs and 127.85 KG, destination US. A batch without those fields was counted as shipped at the customer instruction of Dec 03, 2026; the transport number has now been supplied, so this batch remains in the shipped bucket of the SO261023-001 fulfillment bar. Excel named the vessel DORIS OCEAN in the transport cell on Dec 14, 2026, so its ship field now carries that vessel name. 17track now reports the UPS label was created on Dec 06, 2026 and that UPS has not received the parcel yet; no physical pickup scan is recorded, normal before sea freight handover. Magnet polarity tags are kept on individual box rows but stripped from the aggregated product list. The 2,640 pcs of N35 20x10x2 in boxes 6 and 7 carry the Excel Notes tag order:D and are replenishment goods for Order D; they are tagged Replenishment, are not one of the 16 SO261023-001 order lines, and are counted in Order D\'s shipped quantity. This batch is not marked delivered and will not be until a real carrier reports a delivery.',
     steps: [
       {
         label: 'Production /\nPacking',
@@ -4046,7 +4046,7 @@ const orderSO261023001 = {
   packed: {},
   shipments: ['SO261023-001-1', 'SO261023-001-2', 'SO261023-001-3'],
   produced: [],
-  shippedNote: 'All three shipments of SO261023-001 are now counted as shipped. First batch SO261023-001-1 (9 boxes, 75,590 pcs, 179.15 KG) names vessel CSCL EAST CHINA SEA with ETD Nov 27, 2026, ETA Dec 26, 2026 and UPS 1Z0368FK0338019836. Second batch SO261023-001-2 (9 boxes, 123,259 pcs, 168.55 KG) gained UPS 1ZK6E8620309190163 in Excel on Dec 01, 2026 with ETD Dec 04, 2026 and names vessel SHANGHAI in the Excel transport cell (customer confirmed Dec 03, 2026); its Excel ETA of Jan 04, 2026 precedes the ETD and is shown as recorded pending human confirmation. Third batch SO261023-001-3 (7 boxes, 53,131 pcs, 127.85 KG, entered in Excel on Dec 03, 2026) was counted as shipped at the customer instruction of Dec 03, 2026 while still without a carrier number; on Dec 09, 2026 Excel supplied UPS 1ZK6E8620336127029 with ETD Dec 10, 2026 and ETA Jan 10, 2027. No vessel name was supplied and none has been invented, so its ship field stays TBA; its 50,491 pcs on the 16 order lines remain in the shipped bucket. The 20x5 line ships 14 pcs and 12x3-3.2 ships 94 pcs above the ordered quantity as real packing spares. The 2,640 pcs of N35 20x10x2 in the third batch are replenishment goods for Order D per the Excel Notes tag order:D; they are not one of the 16 lines of this order and are counted in Order D\'s shipped quantity at the customer instruction. No batch is marked delivered because no UPS number has a delivery scan.',
+  shippedNote: 'All three shipments of SO261023-001 are now counted as shipped. First batch SO261023-001-1 (9 boxes, 75,590 pcs, 179.15 KG) names vessel CSCL EAST CHINA SEA with ETD Nov 27, 2026, ETA Dec 26, 2026 and UPS 1Z0368FK0338019836. Second batch SO261023-001-2 (9 boxes, 123,259 pcs, 168.55 KG) gained UPS 1ZK6E8620309190163 in Excel on Dec 01, 2026 with ETD Dec 04, 2026 and names vessel SHANGHAI in the Excel transport cell (customer confirmed Dec 03, 2026); its Excel ETA of Jan 04, 2026 precedes the ETD and is shown as recorded pending human confirmation. Third batch SO261023-001-3 (7 boxes, 53,131 pcs, 127.85 KG, entered in Excel on Dec 03, 2026) was counted as shipped at the customer instruction of Dec 03, 2026 while still without a carrier number; on Dec 09, 2026 Excel supplied UPS 1ZK6E8620336127029 with ETD Dec 10, 2026 and ETA Jan 10, 2027. Excel named the vessel DORIS OCEAN in the transport cell on Dec 14, 2026; its 50,491 pcs on the 16 order lines remain in the shipped bucket. The 20x5 line ships 14 pcs and 12x3-3.2 ships 94 pcs above the ordered quantity as real packing spares. The 2,640 pcs of N35 20x10x2 in the third batch are replenishment goods for Order D per the Excel Notes tag order:D; they are not one of the 16 lines of this order and are counted in Order D\'s shipped quantity at the customer instruction. No batch is marked delivered because no UPS number has a delivery scan.',
   producing: []
 };
 window['orderSO261023-001'] = orderSO261023001;
