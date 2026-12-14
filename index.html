@@ -521,7 +521,7 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--t
   <div class="result" id="result"></div>
 
   <div class="footer">
-    Last updated: Dec 09, 2026 14:19 (GMT+8) | Data source: Excel Schedule + ShipFinder AIS + 17track API (UPS/SF/FedEx)
+    Last updated: Dec 14, 2026 12:44 (GMT+8) | Data source: Excel Schedule + ShipFinder AIS + 17track API (UPS/SF/FedEx)
   </div>
 </div>
 
@@ -3598,7 +3598,7 @@ const orders = {
     etd: '2026-12-10',
     etaOrig: '2027-01-10',
     etaReal: '',
-    highlight: 'Third shipment of SO261023-001 gained a real UPS transport number in Excel on Dec 09, 2026: 1ZK6E8620336127029, with ETD Dec 10, 2026 and ETA Jan 10, 2027. Seven boxes carry 53,131 pcs and 127.85 KG, destination US. At the customer instruction of Dec 03, 2026 this batch was already counted as shipped without a carrier number; the number has now been supplied and no vessel name has been invented. 17track has just registered the UPS number and shows no scan yet, normal before pickup. The 20x10x2 line (2,640 pcs) is marked order:D in the Excel Notes column: it is replenishment goods for Order D, is tagged Replenishment here, is excluded from this order\'s 16 lines, and is counted in Order D\'s shipped quantity. Products: N35 40x5 / 10x3-3.2 / 12x3-3.2 / 8x1 / 15x5-4 / 10x1 / 15x3-4 / 20x10x2.',
+    highlight: 'Third shipment of SO261023-001 gained a real UPS transport number in Excel on Dec 09, 2026: 1ZK6E8620336127029, with ETD Dec 10, 2026 and ETA Jan 10, 2027. Seven boxes carry 53,131 pcs and 127.85 KG, destination US. At the customer instruction of Dec 03, 2026 this batch was already counted as shipped without a carrier number; the number has now been supplied and no vessel name has been invented. On Dec 14, 2026 17track shows the UPS label was created on Dec 06, 2026 but the carrier has not received the parcel yet; there is still no physical pickup scan, normal before sea freight handover. The 20x10x2 line (2,640 pcs) is marked order:D in the Excel Notes column: it is replenishment goods for Order D, is tagged Replenishment here, is excluded from this order\'s 16 lines, and is counted in Order D\'s shipped quantity. Products: N35 40x5 / 10x3-3.2 / 12x3-3.2 / 8x1 / 15x5-4 / 10x1 / 15x3-4 / 20x10x2.',
     products: 'N35 40x5 / 10x3-3.2 / 12x3-3.2 / 8x1 / 15x5-4 / 10x1 / 15x3-4 / 20x10x2',
     pkgSize: '7 boxes',
     payment: '',
@@ -3608,7 +3608,7 @@ const orders = {
     progressColor: 'blue',
     signLabel: 'info',
     signDate: 'ETD Dec 10, 2026 — ETA Jan 10, 2027',
-    signNote: 'Excel added UPS number 1ZK6E8620336127029 to SO261023-001-3 on Dec 09, 2026 together with ETD Dec 10, 2026 and ETA Jan 10, 2027. Seven boxes carry 53,131 pcs and 127.85 KG, destination US. A batch without those fields was counted as shipped at the customer instruction of Dec 03, 2026; the transport number has now been supplied, so this batch remains in the shipped bucket of the SO261023-001 fulfillment bar. No vessel name has been supplied by Excel and none has been invented, so its ship field stays TBA. 17track has only just registered the number and reports no scan yet, normal before pickup. Magnet polarity tags are kept on individual box rows but stripped from the aggregated product list. The 2,640 pcs of N35 20x10x2 in boxes 6 and 7 carry the Excel Notes tag order:D and are replenishment goods for Order D; they are tagged Replenishment, are not one of the 16 SO261023-001 order lines, and are counted in Order D\'s shipped quantity. This batch is not marked delivered and will not be until a real carrier reports a delivery.',
+    signNote: 'Excel added UPS number 1ZK6E8620336127029 to SO261023-001-3 on Dec 09, 2026 together with ETD Dec 10, 2026 and ETA Jan 10, 2027. Seven boxes carry 53,131 pcs and 127.85 KG, destination US. A batch without those fields was counted as shipped at the customer instruction of Dec 03, 2026; the transport number has now been supplied, so this batch remains in the shipped bucket of the SO261023-001 fulfillment bar. No vessel name has been supplied by Excel and none has been invented, so its ship field stays TBA. 17track now reports the UPS label was created on Dec 06, 2026 and that UPS has not received the parcel yet; no physical pickup scan is recorded, normal before sea freight handover. Magnet polarity tags are kept on individual box rows but stripped from the aggregated product list. The 2,640 pcs of N35 20x10x2 in boxes 6 and 7 carry the Excel Notes tag order:D and are replenishment goods for Order D; they are tagged Replenishment, are not one of the 16 SO261023-001 order lines, and are counted in Order D\'s shipped quantity. This batch is not marked delivered and will not be until a real carrier reports a delivery.',
     steps: [
       {
         label: 'Production /\nPacking',
