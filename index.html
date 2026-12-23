@@ -521,7 +521,7 @@ body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--t
   <div class="result" id="result"></div>
 
   <div class="footer">
-    Last updated: Dec 14, 2026 12:54 (GMT+8) | Data source: Excel Schedule + ShipFinder AIS + 17track API (UPS/SF/FedEx)
+    Last updated: Dec 23, 2026 14:30 (GMT+8) | Data source: Excel Schedule + ShipFinder AIS + 17track API (UPS/SF/FedEx)
   </div>
 </div>
 
@@ -3152,7 +3152,7 @@ const orders = {
   D6: {
     id: 'D6',
     status: 'enroute',
-    badge: 'Shipped — UPS Number Issued',
+    badge: 'In Transit — UPS Picked Up',
     badgeClass: 'enroute',
     title: 'N35 Series Magnets (Order D)',
     sub: '10 boxes | 168.60 KG | 27,382 pcs',
@@ -3162,17 +3162,17 @@ const orders = {
     etd: '2026-11-19',
     etaOrig: '2026-12-19',
     etaReal: '2026-12-19',
-    highlight: 'UPS number 1ZK6E8620307905073 was assigned to D6 on Nov 12, 2026, with ETD Nov 19, 2026 and ETA Dec 19, 2026 (destination US). The ten boxes, 27,382 pcs and 168.60 KG are unchanged from the Nov 9 packing list and are counted as shipped. The vessel has now been named OOCL ECUADOR in the Excel schedule (ETD Nov 19, 2026). UPS created the label on Nov 11, 2026 but has not taken physical possession of the parcel yet, which is normal for cargo still at sea. Products: N35 20x3-5 / 25x3-5 / 18x2 / 20x10x2 / 25x3 / 25x2.',
+    highlight: 'UPS number 1ZK6E8620307905073 was assigned to D6 on Nov 12, 2026, with ETD Nov 19, 2026 and ETA Dec 19, 2026 (destination US). The ten boxes, 27,382 pcs and 168.60 KG are unchanged from the Nov 9 packing list and are counted as shipped. The vessel is named OOCL ECUADOR in the Excel schedule (ETD Nov 19, 2026). After the Nov 11 label creation, 17track recorded the first physical UPS scan on Dec 21, 2026 at Ontario, CA (arrived at facility 18:41, departed facility 21:08, PST), so the parcel is now in US last-mile transit toward Brownsville, TX; it is not yet delivered. Products: N35 20x3-5 / 25x3-5 / 18x2 / 20x10x2 / 25x3 / 25x2.',
     products: 'N35 20x3-5 / 25x3-5 / 18x2 / 20x10x2 / 25x3 / 25x2',
     pkgSize: '10 boxes',
     payment: '',
     destination: 'US',
     list: ['N35 20x3-5 19280', 'N35 25x3-5 1232', 'N35 18x2 3293', 'N35 20x10x2 2640', 'N35 25x3 300', 'N35 25x2 637'],
-    progress: 50,
+    progress: 65,
     progressColor: 'blue',
     signLabel: 'info',
-    signDate: 'ETD Nov 19, 2026 — ETA Dec 19, 2026',
-    signNote: 'The Nov 9, 2026 packing list lists all ten boxes individually, each with its own weight and polarity (N-S / S-N): 27,382 pcs in total, 168.60 KG. UPS number 1ZK6E8620307905073 was assigned on Nov 12 with ETD Nov 19 and ETA Dec 19, 2026; the Excel schedule now names the vessel OOCL ECUADOR. UPS created the label on Nov 11, 2026 and has not received the parcel yet; a label-only status is normal while cargo is at sea. It will not be marked delivered until UPS reports an actual delivery.',
+    signDate: 'In Transit — Ontario, CA scan Dec 21, 2026',
+    signNote: 'The Nov 9, 2026 packing list lists all ten boxes individually, each with its own weight and polarity (N-S / S-N): 27,382 pcs in total, 168.60 KG. UPS number 1ZK6E8620307905073 was assigned on Nov 12 with ETD Nov 19 and ETA Dec 19, 2026; the Excel schedule names the vessel OOCL ECUADOR. UPS created the label on Nov 11, 2026; the first physical scan came on Dec 21, 2026 at Ontario, CA, United States (arrived at facility 18:41, on the way / departed facility 21:08, PST), confirming handover to UPS for US last-mile transit. Excel ETA Dec 19, 2026 is kept as recorded even though the last-mile scan arrived later. This batch is not marked delivered and will not be until UPS reports an actual delivery.',
     steps: [
       {
         label: 'Production /\nPacking',
@@ -3188,11 +3188,11 @@ const orders = {
       },
       {
         label: 'ETD\n11-19',
-        cls: 'current'
+        cls: 'done'
       },
       {
         label: 'Last-mile\nDelivery',
-        cls: 'future'
+        cls: 'current'
       },
       {
         label: 'Customer\nSigned',
@@ -3956,7 +3956,7 @@ const orderEK20260721 = {
   // that never got a packing list (20x10x2 11,360 and 30x10x2 7 = 11,367 measured per line).
   produced: [],
   // Stated on the progress bar so the green never hides how the figures were arrived at.
-  shippedNote: 'D6 (10 boxes, 27,382 pcs, 168.60 KG) is counted as shipped; the cargo is packed, weighed and handed over. It now carries UPS number 1ZK6E8620307905073 and vessel OOCL ECUADOR (named in Excel on Nov 19), with ETD Nov 19 and ETA Dec 19, 2026. UPS created the label on Nov 11, 2026 but has not received the parcel yet. A further 2,640 pcs of N35 20x10x2 from the third SO261023-001 packing list are counted as shipped here at the customer instruction of Dec 03, 2026; the Excel Notes column marks those two rows order:D, so they are replenishment goods for Order D rather than SO261023-001 stock. This reduces the 20x10x2 shortfall from 14,000 to 11,360 pcs.',
+  shippedNote: 'D6 (10 boxes, 27,382 pcs, 168.60 KG) is counted as shipped; the cargo is packed, weighed and handed over. It now carries UPS number 1ZK6E8620307905073 and vessel OOCL ECUADOR (named in Excel on Nov 19), with ETD Nov 19 and ETA Dec 19, 2026. UPS created the label on Nov 11, 2026 and scanned the parcel at Ontario, CA on Dec 21, 2026 (in US last-mile transit, not yet delivered). A further 2,640 pcs of N35 20x10x2 from the third SO261023-001 packing list are counted as shipped here at the customer instruction of Dec 03, 2026; the Excel Notes column marks those two rows order:D, so they are replenishment goods for Order D rather than SO261023-001 stock. This reduces the 20x10x2 shortfall from 14,000 to 11,360 pcs.',
   producing: []
 };
 // ---- Fulfilment accounting (single source of truth for the progress bar) ----
